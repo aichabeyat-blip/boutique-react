@@ -3,9 +3,13 @@ import { formatPrix } from "../outile.ts";
 
 type CarteProduitProps = {
   produit: Produit;
+  onAjouter: (produit: Produit) => void;
 };
 
-export function CarteProduit({ produit }: CarteProduitProps) {
+export function CarteProduit({
+  produit,
+  onAjouter
+}: CarteProduitProps) {
   const epuise = produit.stock === 0;
 
   return (
@@ -16,7 +20,11 @@ export function CarteProduit({ produit }: CarteProduitProps) {
         {formatPrix(produit.prix)}
       </p>
 
-      <button type="button" disabled={epuise}>
+      <button
+        type="button"
+        disabled={epuise}
+        onClick={() => onAjouter(produit)}
+      >
         {epuise ? "Épuisé" : "Ajouter au panier"}
       </button>
     </article>
