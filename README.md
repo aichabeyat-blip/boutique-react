@@ -1,32 +1,52 @@
-# React + TypeScript + Vite
+# Boutique React
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Mini-boutique réalisée avec React et TypeScript.
 
-Currently, two official plugins are available:
+## Installation
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+bash
+npm install
 
-## React Compiler
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Lancement du projet
 
-## Expanding the Oxlint configuration
+bash
+npm run dev
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+## Fonctionnalités
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+- Affichage du catalogue
+- Recherche de produits
+- Filtre par catégorie
+- Ajout au panier
+- Retrait du panier
+- Calcul automatique du total
+- Compteur d'articles
+
+## Comparaison Atelier 1 et Atelier 2
+
+### 1. Affichage
+
+Dans l'atelier 1, les fonctions afficherCatalogue()
+et afficherPanier() étaient appelées pour mettre à jour
+l'affichage.
+
+Dans l'atelier 2, React met à jour automatiquement
+les composants lorsque leur état change.
+
+### 2. Fichiers identiques
+
+Les fichiers types.ts, catalogue.ts, outils.ts
+et panier.ts sont repris de l'atelier 1.
+
+Ils contiennent les types, les données et les calculs
+qui restent indépendants de l'affichage.
+
+### 3. Avantage et difficulté
+
+Avantage : React facilite la réutilisation des composants
+et la mise à jour automatique de l'interface.
+
+Difficulté : comprendre useState et le passage des props
+entre les composants.
