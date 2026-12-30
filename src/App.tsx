@@ -2,36 +2,88 @@ import { useState } from "react";
 
 import { Entete } from "./components/Entete.tsx";
 import { Catalogue } from "./components/catalogue.tsx";
+import { Panier } from "./components/Panier";
 
-import { catalogue } from "./catalogue.ts";
+import { catalogue } from "./catalogue";
 
-import type { Produit, LignePanier } from "./types.ts";
-import { Panier } from "./components/Panier.tsx";
+import type { Produit, LignePanier } from "./types";
 
 import {
   ajouterAuPanier,
-  nombreArticles,
-  retirerDuPanier
-} from "./panier.ts";
+  retirerDuPanier,
+  nombreArticles
+} from "./panier";
 
 function App() {
+
+  // 1. LES ÉTATS
   const [panier, setPanier] = useState<LignePanier[]>([]);
 
+  const [recherche, setRecherche] = useState("");
+
+  const [categorie, setCategorie] = useState("toutes");
+
+
+  // 2. LES FONCTIONS
   function ajouter(produit: Produit): void {
     setPanier(ajouterAuPanier(panier, produit));
   }
-  function retirer(idProduit: number): void {
-  setPanier(retirerDuPanier(panier, idProduit));
-}
 
+  function retirer(idProduit: number): void {
+    setPanier(retirerDuPanier(panier, idProduit));
+  }
+
+
+  // 3. LE FILTRAGE
+  const texte = recherche.trim().toLowerCase();
+
+  const produitsAffiches = catalogue.filter((p) => {
+    const bonneCategorie =
+      categorie === "toutes" ||
+      p.categorie === categorie;
+
+    const bonNom =
+      p.nom.toLowerCase().includes(texte);
+
+    return bonneCategorie && bonNom;
+  });
+
+
+  // 4. L'AFFICHAGE
   return (
     <>
-      <Entete nombreArticles={nombreArticles(panier)} />
+      <Entete
+        nombreArticles={nombreArticles(panier)}
+      />
 
       <main className="page">
+
         <section>
+          <div className="filtres">
+            <input
+              type="search"
+              placeholder="Rechercher un produit"
+              value={recherche}
+              onChange={(e) => setRecherche(e.target.value)}
+            />
+
+            <select
+              value={categorie}
+              onChange={(e) => setCategorie(e.target.value)}
+            >
+            <option value="toutes">Toutes les catégories</option>
+
+            <option value="vetements">Vêtements</option>
+
+            <option value="chaussures">Chaussures</option>
+
+            <option value="accessoires">Accessoires</option>
+
+            <option value="maison">Maison</option>
+           </select>
+          </div>
           <Catalogue
-            produits={catalogue}
+            produits={produitsAffiches}
             onAjouter={ajouter}
           />
         </section>
@@ -40,6 +92,7 @@ function App() {
           lignes={panier}
           onRetirer={retirer}
         />
+
       </main>
     </>
   );
