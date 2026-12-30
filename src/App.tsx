@@ -1,5 +1,5 @@
 import { Entete } from "./components/Entete";
-import { CarteProduit } from "./components/CarteProduit";
+import { Catalogue } from "./components/catalogue.tsx";
 import { catalogue } from "./catalogue.ts";
 
 function App() {
@@ -7,7 +7,7 @@ function App() {
     <>
       <Entete nombreArticles={0} />
 
-      <CarteProduit produit={catalogue[0]} />
+      <Catalogue produits={catalogue} />
     </>
   );
 }
