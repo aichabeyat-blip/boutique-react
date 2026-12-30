@@ -6,10 +6,12 @@ import { Catalogue } from "./components/catalogue.tsx";
 import { catalogue } from "./catalogue.ts";
 
 import type { Produit, LignePanier } from "./types.ts";
+import { Panier } from "./components/Panier.tsx";
 
 import {
   ajouterAuPanier,
-  nombreArticles
+  nombreArticles,
+  retirerDuPanier
 } from "./panier.ts";
 
 function App() {
@@ -18,6 +20,9 @@ function App() {
   function ajouter(produit: Produit): void {
     setPanier(ajouterAuPanier(panier, produit));
   }
+  function retirer(idProduit: number): void {
+  setPanier(retirerDuPanier(panier, idProduit));
+}
 
   return (
     <>
@@ -31,9 +36,10 @@ function App() {
           />
         </section>
 
-        <aside className="panier">
-          <h2>Mon panier</h2>
-        </aside>
+        <Panier
+          lignes={panier}
+          onRetirer={retirer}
+        />
       </main>
     </>
   );
